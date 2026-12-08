@@ -42,14 +42,18 @@ local function OnCityBuilt(playerID, cityID, x, y)
     if HasPolicy(playerID, "POLICY_FRONTIER_SPIRIT") then
         local monument = GameInfo.Buildings["BUILDING_MONUMENT"]
         if monument then
-            city:GetBuildQueue():CreateIncompleteBuilding(monument.Index, 25)
+            -- Args are (building, plot index, percent complete); the plot is the city centre.
+            local plot = Map.GetPlot(city:GetX(), city:GetY())
+            city:GetBuildQueue():CreateIncompleteBuilding(monument.Index, plot:GetIndex(), 25)
         end
     end
     if HasPolicy(playerID, "POLICY_FRONTIER_PILGRIMAGE") then
         Players[playerID]:GetReligion():ChangeFaithBalance(25)
     end
 end
-Events.CityBuilt.Add(OnCityBuilt)
+-- GameEvents.CityBuilt is the gameplay event (Events.CityBuilt does not exist and
+-- stopped this whole script from loading).
+GameEvents.CityBuilt.Add(OnCityBuilt)
 
 -- Frontier Delegations: first City-State met grants 25 Influence Points.
 local function OnDiplomacyMeet(firstID, secondID)
@@ -81,7 +85,7 @@ local function OnCityProductionCompleted(playerID, cityID, orderType, itemType)
         end
     end
 end
-GameEvents.CityProductionCompleted.Add(OnCityProductionCompleted)
+Events.CityProductionCompleted.Add(OnCityProductionCompleted)
 
 -- Set an ability on a unit to exactly want (0/1) using a stored flag, since
 -- ChangeAbilityCount is additive.
