@@ -44,7 +44,7 @@ local function OnCityBuilt(playerID, cityID, x, y)
         if monument then
             -- Args are (building, plot index, percent complete); the plot is the city centre.
             local plot = Map.GetPlot(city:GetX(), city:GetY())
-            city:GetBuildQueue():CreateIncompleteBuilding(monument.Index, plot:GetIndex(), 25)
+            city:GetBuildQueue():CreateIncompleteBuilding(monument.Index, plot:GetIndex(), 50)
         end
     end
     if HasPolicy(playerID, "POLICY_FRONTIER_PILGRIMAGE") then
