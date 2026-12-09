@@ -116,7 +116,8 @@ end
 
 local function RefreshUnit(playerID, unit)
     local player = Players[playerID]
-    if unit:GetUnitType() == GameInfo.Units["UNIT_SETTLER"].Index then
+    local settler = GameInfo.Units["UNIT_SETTLER"]
+    if settler ~= nil and unit:GetType() == settler.Index then
         SetAbility(unit, "ABILITY_FRONTIER_EXPEDITIONS", HasPolicy(playerID, "POLICY_FRONTIER_EXPEDITIONS"))
     elseif unit:GetCombat() > 0 or unit:GetRangedCombat() > 0 then
         SetAbility(unit, "ABILITY_FRONTIER_MILITIA",
